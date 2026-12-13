@@ -24,12 +24,12 @@
 <body>
   <div id="panel">
     <span id="design">
-      <button onclick="color('#C62828')">Red Chair</button>
-      <button onclick="color('#1565C0')">Blue Chair</button>
-      <button onclick="moveChair(-1.5)">Layout A</button>
-      <button onclick="moveChair(1.5)">Layout B</button>
-      <button onclick="wall('#E8DCC8')">Beige Wall</button>
-      <button onclick="wall('#A8BBA2')">Green Wall</button>
+      <button onclick="color('#C85A32')">Terracotta Chair</button>
+      <button onclick="color('#2B5B84')">Slate Blue Chair</button>
+      <button onclick="moveChair(-1.2)">Layout A</button>
+      <button onclick="moveChair(1.2)">Layout B</button>
+      <button onclick="wall('#E6D8C3')">Warm Sand Wall</button>
+      <button onclick="wall('#9EB09A')">Sage Wall</button>
       <button onclick="resetRoom()">Reset</button>
     </span>
     <button id="enter">Enter VR</button>
@@ -40,16 +40,16 @@
 
   <a-scene vr-mode-ui="enabled: false" background="color: #D9E8F0">
     <a-box position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#D8C2A8"></a-box>
-    <a-box id="backWall" position="0 1.5 -4" width="5" height="3" depth="0.1" color="#E7DFD2"></a-box>
+    <a-box id="backWall" position="0 1.5 -4" width="5" height="3" depth="0.1" color="#E6D8C3"></a-box>
     <a-box position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#C5D0C9"></a-box>
     <a-box position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#C5D0C9"></a-box>
     <a-entity id="chair" position="0 0 -2">
-      <a-box class="chairColor" position="0 0.5 0" width="1" height="0.1" depth="1" color="#D94B45"></a-box>
-      <a-box class="chairColor" position="0 1 -0.45" width="1" height="1" depth="0.1" color="#D94B45"></a-box>
-      <a-box position="-0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
-      <a-box position="0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
-      <a-box position="-0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
-      <a-box position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
+      <a-box class="chairColor" position="0 0.5 0" width="1" height="0.1" depth="1" color="#C85A32"></a-box>
+      <a-box class="chairColor" position="0 1 -0.45" width="1" height="1" depth="0.1" color="#C85A32"></a-box>
+      <a-box position="-0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#8E1B1B"></a-box>
+      <a-box position="0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#8E1B1B"></a-box>
+      <a-box position="-0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#8E1B1B"></a-box>
+      <a-box position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#8E1B1B"></a-box>
     </a-entity>
     <a-camera id="view" position="0 1.6 0" look-controls="magicWindowTrackingEnabled: false" wasd-controls="acceleration: 18"></a-camera>
   </a-scene>
@@ -65,9 +65,9 @@
       document.querySelector("#backWall").setAttribute("color", c);
     }
     function resetRoom() {
-      color("#C62828");
+      color("#C85A32");
       moveChair(0);
-      wall("#E8DCC8");
+      wall("#E6D8C3");
     }
 
     const scene = document.querySelector('a-scene'),

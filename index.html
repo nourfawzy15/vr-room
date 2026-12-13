@@ -16,16 +16,19 @@
       background: #172b39;
       padding: 8px;
       border-radius: 8px;
+      max-width: 96vw;
     }
-    button { padding: 10px; }
-    #status { font: 14px sans-serif; }
+    button { padding: 8px 10px; margin: 2px; cursor: pointer; }
+    #status { font: 14px sans-serif; margin-left: 6px; }
   </style>
 </head>
 <body>
   <div id="panel">
     <span id="design">
-      <button onclick="color('#C85A32')">Terracotta Chair</button>
-      <button onclick="color('#2B5B84')">Slate Blue Chair</button>
+      <button onclick="setFurniture('chair')">Chair</button>
+      <button onclick="setFurniture('bed')">Bed</button>
+      <button onclick="color('#C85A32')">Terracotta</button>
+      <button onclick="color('#2B5B84')">Slate Blue</button>
       <button onclick="moveChair(-1.2)">Layout A</button>
       <button onclick="moveChair(1.2)">Layout B</button>
       <button onclick="wall('#E6D8C3')">Warm Sand Wall</button>
@@ -43,28 +46,64 @@
     <a-box id="backWall" position="0 1.5 -4" width="5" height="3" depth="0.1" color="#E6D8C3"></a-box>
     <a-box position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#C5D0C9"></a-box>
     <a-box position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#C5D0C9"></a-box>
+
+    <!-- Main Furniture Container (keeps id="chair" so moveChair works seamlessly) -->
     <a-entity id="chair" position="0 0 -2">
-      <a-box class="chairColor" position="0 0.5 0" width="1" height="0.1" depth="1" color="#C85A32"></a-box>
-      <a-box class="chairColor" position="0 1 -0.45" width="1" height="1" depth="0.1" color="#C85A32"></a-box>
-      <a-box position="-0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#8E1B1B"></a-box>
-      <a-box position="0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#8E1B1B"></a-box>
-      <a-box position="-0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#8E1B1B"></a-box>
-      <a-box position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#8E1B1B"></a-box>
+      <!-- Chair Parts -->
+      <a-entity id="chairModel">
+        <a-box class="chairColor" position="0 0.5 0" width="1" height="0.1" depth="1" color="#C85A32"></a-box>
+        <a-box class="chairColor" position="0 1 -0.45" width="1" height="1" depth="0.1" color="#C85A32"></a-box>
+        <a-box position="-0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#5C3A28"></a-box>
+        <a-box position="0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#5C3A28"></a-box>
+        <a-box position="-0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#5C3A28"></a-box>
+        <a-box position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#5C3A28"></a-box>
+      </a-entity>
+
+      <!-- Bed Parts (hidden by default) -->
+      <a-entity id="bedModel" visible="false">
+        <!-- Bed frame / duvet -->
+        <a-box class="chairColor" position="0 0.28 0" width="1.6" height="0.26" depth="2.0" color="#C85A32"></a-box>
+        <!-- Headboard -->
+        <a-box position="0 0.65 -0.95" width="1.65" height="0.8" depth="0.12" color="#5C3A28"></a-box>
+        <!-- Pillows -->
+        <a-box position="-0.38 0.46 -0.65" width="0.55" height="0.12" depth="0.35" color="#F5F2EB"></a-box>
+        <a-box position="0.38 0.46 -0.65" width="0.55" height="0.12" depth="0.35" color="#F5F2EB"></a-box>
+        <!-- Bed legs -->
+        <a-box position="-0.72 0.08 -0.9" width="0.1" height="0.16" depth="0.1" color="#4A2F20"></a-box>
+        <a-box position="0.72 0.08 -0.9" width="0.1" height="0.16" depth="0.1" color="#4A2F20"></a-box>
+        <a-box position="-0.72 0.08 0.9" width="0.1" height="0.16" depth="0.1" color="#4A2F20"></a-box>
+        <a-box position="0.72 0.08 0.9" width="0.1" height="0.16" depth="0.1" color="#4A2F20"></a-box>
+      </a-entity>
     </a-entity>
+
     <a-camera id="view" position="0 1.6 0" look-controls="magicWindowTrackingEnabled: false" wasd-controls="acceleration: 18"></a-camera>
   </a-scene>
 
   <script>
+    let currentColor = "#C85A32";
+
+    function setFurniture(type) {
+      const isBed = type === "bed";
+      document.querySelector("#chairModel").setAttribute("visible", !isBed);
+      document.querySelector("#bedModel").setAttribute("visible", isBed);
+      color(currentColor);
+    }
+
     function color(c) {
+      currentColor = c;
       document.querySelectorAll(".chairColor").forEach(e => e.setAttribute("color", c));
     }
+
     function moveChair(x) {
       document.querySelector("#chair").setAttribute("position", { x, y: 0, z: -2 });
     }
+
     function wall(c) {
       document.querySelector("#backWall").setAttribute("color", c);
     }
+
     function resetRoom() {
+      setFurniture("chair");
       color("#C85A32");
       moveChair(0);
       wall("#E6D8C3");
